@@ -1,4 +1,4 @@
-/*! litellm-ui-zh v0.2.0 | MIT License | https://github.com/down1982/litellm-ui-zh */
+/*! litellm-ui-zh v0.2.1 | MIT License | https://github.com/down1982/litellm-ui-zh */
 (function () {
   'use strict';
 
@@ -562,7 +562,55 @@
     "No budgets found": "暂无预算",
     "No alerts found": "暂无告警",
     "Last Updated": "最后更新",
-    "Version": "版本"
+    "Version": "版本",
+    "What's new": "最新动态",
+    "Notifications": "通知",
+    "Announcements": "公告",
+    "View model deprecations": "查看模型弃用提醒",
+    "Model deprecations": "模型弃用提醒",
+    "Model migrations across your keys and teams.": "密钥与团队涉及的模型迁移提醒。",
+    "LiteLLM Auto Router": "LiteLLM 自动路由",
+    "Route every request to the cheapest model that can handle it, no prompt changes needed.": "将每个请求自动路由到能胜任且成本最低的模型，无需修改提示词。",
+    "Read the docs": "查看文档",
+    "Mark as read": "标为已读",
+    "View release notes": "查看更新日志",
+    "Releases": "版本发布",
+    "Blog": "博客",
+    "Latest posts": "最新文章",
+    "Loading posts…": "正在加载文章…",
+    "Retry loading posts": "重试加载文章",
+    "Help and resources": "帮助与资源",
+    "Deployment health": "部署健康度",
+    "Warnings about how this proxy is deployed": "当前代理部署配置提醒",
+    "Critical": "严重",
+    "Warnings": "警告",
+    "Snooze": "稍后提醒",
+    "Snooze for 1 day": "暂停提醒 1 天",
+    "Snooze for 7 days": "暂停提醒 7 天",
+    "Snooze for 30 days": "暂停提醒 30 天",
+    "Ignore forever": "永久忽略",
+    "Restore": "恢复",
+    "Snoozed": "已暂停",
+    "Ignored": "已忽略",
+    "No active warnings": "当前无告警",
+    "Snoozed and ignored warnings are listed below": "已暂停或忽略的告警显示在下方",
+    "Deployment warnings show up here when this proxy’s setup needs attention": "当代理部署配置需要关注时，告警会显示在这里",
+    "Deployment warnings show up here when this proxy's setup needs attention": "当代理部署配置需要关注时，告警会显示在这里",
+    "Could not load deployment warnings": "无法加载部署告警",
+    "Loading deployment warnings": "正在加载部署告警",
+    "Ignored and snoozed": "已忽略与已暂停",
+    "Anyone with": "任何拥有",
+    "(or the master key, when": "（或未设置密码时持有主密钥，即",
+    "is unset) can sign in as a proxy admin with a shared static secret. Create a regular admin account with its own password, then set": "未配置）的用户都可用静态共享凭据登录管理员后台。建议先用独立密码/SSO 登录，再设置",
+    "Decision models are now supported": "现已支持决策模型",
+    "How to call them": "查看调用方式",
+    "Supported providers": "支持的提供商",
+    "Try decision models": "试用决策模型",
+    "Call them at": "可通过",
+    "or": "或",
+    ", or try them in the Decisions playground.": "调用，或在决策演练场中试用。",
+    "Model Access Group Budgets": "模型访问组预算",
+    "Virtual Keys page.": "虚拟密钥页面。"
   },
   "patterns": [
     {
@@ -620,6 +668,26 @@
     {
       "regex": "^(\\d+)\\s+rows?$",
       "replace": "$1 行"
+    },
+    {
+      "regex": "^LiteLLM v(.+) is available$",
+      "replace": "LiteLLM v$1 新版本可用"
+    },
+    {
+      "regex": "^View all (\\d+)$",
+      "replace": "查看全部 $1 条"
+    },
+    {
+      "regex": "^(\\d+) active warnings?$",
+      "replace": "$1 条活跃告警"
+    },
+    {
+      "regex": "^Notifications, (\\d+) unread$",
+      "replace": "通知（$1 条未读）"
+    },
+    {
+      "regex": "^Until (.+)$",
+      "replace": "截至 $1"
     }
   ]
 };
