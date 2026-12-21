@@ -8,10 +8,23 @@
   for (const [k, v] of Object.entries(EXACT)) {
     EXACT_LOWER[k.toLowerCase()] = v;
   }
-  const PATTERNS = (DICT.patterns || []).map((p) => ({
-    re: new RegExp(p.regex, 'i'),
-    replace: p.replace,
-  }));
+
+  function compileList(arr) {
+    const out = [];
+    for (let i = 0; i < arr.length; i++) {
+      out.push([new RegExp(arr[i][0], 'i'), arr[i][1]]);
+    }
+    return out;
+  }
+
+  const BUCKETS = Object.create(null);
+  const rawBuckets = DICT.buckets || {};
+  for (const k of Object.keys(rawBuckets)) {
+    BUCKETS[k] = compileList(rawBuckets[k]);
+  }
+  const FALLBACK = compileList(DICT.fallback || []);
+  const TRANS_CACHE = new Map();
+  const MAX_CACHE = 8000;
 
   const SKIP_TEXT_TAGS = new Set([
     'CODE',
@@ -46,13 +59,32 @@
   } catch (_) {}
 
   function shouldSkipString(s) {
-    if (!s || s.length > 180) return true;
+    if (!s || s.length > 800) return true;
     if (/^sk-[A-Za-z0-9_-]{8,}/.test(s)) return true;
     if (/^https?:\/\//.test(s)) return true;
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(s)) return true;
     if (/^[\d.,$¥€£%:\-\s/T]+Z?$/.test(s)) return true;
     if (/@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(s)) return true;
+    if (!/[A-Za-z]/.test(s)) return true;
     return false;
+  }
+
+  function matchPatterns(trimmed) {
+    const m = /^[A-Za-z]{2,}/.exec(trimmed);
+    if (m) {
+      const bucket = BUCKETS[m[0].toLowerCase()];
+      if (bucket) {
+        for (let i = 0; i < bucket.length; i++) {
+          const [re, rep] = bucket[i];
+          if (re.test(trimmed)) return trimmed.replace(re, rep);
+        }
+      }
+    }
+    for (let i = 0; i < FALLBACK.length; i++) {
+      const [re, rep] = FALLBACK[i];
+      if (re.test(trimmed)) return trimmed.replace(re, rep);
+    }
+    return undefined;
   }
 
   function translateString(raw) {
@@ -60,22 +92,21 @@
     const trimmed = raw.trim();
     if (!trimmed || shouldSkipString(trimmed)) return null;
 
-    let hit = EXACT[trimmed];
-    if (hit === undefined) {
-      hit = EXACT_LOWER[trimmed.toLowerCase()];
+    let hit;
+    if (TRANS_CACHE.has(trimmed)) {
+      hit = TRANS_CACHE.get(trimmed);
+    } else {
+      hit = EXACT[trimmed];
+      if (hit === undefined) hit = EXACT_LOWER[trimmed.toLowerCase()];
+      if (hit === undefined) hit = matchPatterns(trimmed);
+      if (TRANS_CACHE.size >= MAX_CACHE) TRANS_CACHE.clear();
+      TRANS_CACHE.set(trimmed, hit === undefined ? null : hit);
+      if (hit === undefined) return null;
     }
-    if (hit === undefined) {
-      for (const p of PATTERNS) {
-        if (p.re.test(trimmed)) {
-          hit = trimmed.replace(p.re, p.replace);
-          break;
-        }
-      }
-    }
-    if (hit === undefined || hit === trimmed) return null;
-    const lead = raw.slice(0, raw.indexOf(trimmed));
-    const tail = raw.slice(raw.indexOf(trimmed) + trimmed.length);
-    return lead + hit + tail;
+
+    if (hit === null || hit === trimmed) return null;
+    const idx = raw.indexOf(trimmed);
+    return raw.slice(0, idx) + hit + raw.slice(idx + trimmed.length);
   }
 
   function isSkippedForText(el) {
