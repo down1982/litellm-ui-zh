@@ -1,0 +1,14 @@
+{
+  "name": "litellm-ui-zh",
+  "version": "0.1.0",
+  "description": "Non-invasive Chinese (zh-CN) UI localization overlay for LiteLLM Proxy Admin Dashboard",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/down1982/litellm-ui-zh.git"
+  },
+  "license": "MIT"
+}
