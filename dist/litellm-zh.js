@@ -1,4 +1,4 @@
-/*! litellm-ui-zh v0.1.0 | MIT License | https://github.com/down1982/litellm-ui-zh */
+/*! litellm-ui-zh v0.2.0 | MIT License | https://github.com/down1982/litellm-ui-zh */
 (function () {
   'use strict';
 
@@ -332,7 +332,237 @@
     "Enter model name": "输入模型名称",
     "Test your API key": "测试你的 API 密钥",
     "Send Message": "发送消息",
-    "Type a message...": "输入消息..."
+    "Type a message...": "输入消息...",
+    "AI GATEWAY": "AI 网关",
+    "AI Gateway": "AI 网关",
+    "OBSERVABILITY": "可观测性",
+    "Observability": "可观测性",
+    "ACCESS CONTROL": "访问控制",
+    "Access Control": "访问控制",
+    "DEVELOPER TOOLS": "开发者工具",
+    "Developer Tools": "开发者工具",
+    "SETTINGS": "设置",
+    "Aria Agent": "Aria 助手",
+    "Ask Aria...": "向 Aria 提问...",
+    "Playground": "测试演练场",
+    "API Playground": "API 演练场",
+    "Agentic": "智能体能力",
+    "Workflow Runs": "工作流运行",
+    "Memory": "记忆",
+    "Skills Hub": "技能广场",
+    "Policies": "策略管理",
+    "Tool Policies": "工具策略",
+    "Model Leaderboard": "模型排行榜",
+    "Cost Optimization": "成本优化",
+    "Lens": "Lens 洞察",
+    "Guardrails Monitor": "护栏监控",
+    "Projects": "项目",
+    "AI Hub": "AI 资源中心",
+    "Learning Resources": "学习资源",
+    "Response Cache": "响应缓存",
+    "Experimental": "实验功能",
+    "Cost Tracking": "成本追踪",
+    "Telemetry": "遥测统计",
+    "LiteLLM home": "LiteLLM 首页",
+    "Search or jump to...": "搜索或跳转...",
+    "Search or jump to…": "搜索或跳转…",
+    "Press": "按",
+    "to search or jump to a page": "搜索或跳转页面",
+    "Command palette": "命令面板",
+    "Search for a page, an action or a virtual key": "搜索页面、操作或虚拟密钥",
+    "Search pages and actions…": "搜索页面与操作…",
+    "Search keys by alias or ID…": "按别名或 ID 搜索密钥…",
+    "Search virtual keys": "搜索虚拟密钥",
+    "Find a key by alias or ID": "按别名或 ID 查找密钥",
+    "Recent keys": "最近使用的密钥",
+    "No recent keys": "暂无最近密钥",
+    "Searching…": "搜索中…",
+    "Deployment alert": "部署提醒",
+    "Review": "查看",
+    "Environment-credential login is enabled": "已启用环境变量凭据登录",
+    "No Redis configured": "未配置 Redis",
+    "Detailed debug logging is on": "已开启详细调试日志",
+    "Dismiss banner": "关闭提示",
+    "What would you like to know?": "你想了解什么？",
+    "Ask about gateway usage": "询问网关用量与运行情况",
+    "Ask about your usage": "询问你的使用情况",
+    "Manage your gateway · Changes require approval": "管理你的网关 · 变更需经确认",
+    "Suggested questions": "推荐问题",
+    "Spend overview": "花费概览",
+    "Cost by model": "按模型看成本",
+    "Find savings": "寻找省钱空间",
+    "Create New Virtual Key": "新建虚拟密钥",
+    "What's new in LiteLLM?": "LiteLLM 最新动态",
+    "Leaderboard": "排行榜",
+    "Updates": "更新动态",
+    "No posts yet": "暂无动态",
+    "Failed to load posts": "加载动态失败",
+    "Failed to load usage": "加载用量失败",
+    "Retry": "重试",
+    "Try again": "重试",
+    "Thanks for using LiteLLM!": "感谢使用 LiteLLM！",
+    "Tier": "版本等级",
+    "Standard": "标准版",
+    "Premium": "商业版",
+    "Language": "语言",
+    "Change Password": "修改密码",
+    "Copy email": "复制邮箱",
+    "Copy user ID": "复制用户 ID",
+    "Hide New Feature Indicators": "隐藏新功能提示",
+    "Hide All Prompts": "隐藏所有提示",
+    "Hide Blog Posts": "隐藏博客动态",
+    "Hide Bouncing Icon": "隐藏跳动图标",
+    "Unknown role": "未知角色",
+    "Personal": "个人",
+    "Model Management": "模型管理",
+    "Add and manage models for the proxy": "为代理网关添加与管理模型",
+    "Deployed Models": "已部署模型",
+    "Auto-Routers": "自动路由",
+    "Auto routers": "自动路由",
+    "Add Auto Router": "新增自动路由",
+    "Delete Auto Router": "删除自动路由",
+    "No auto routers yet": "暂无自动路由",
+    "Loading auto routers…": "正在加载自动路由…",
+    "LLM Credentials": "LLM 凭据",
+    "Pass-Through Endpoints": "透传端点",
+    "Health Status": "健康状态",
+    "Model Health Status": "模型健康状态",
+    "Model Retry Settings": "模型重试设置",
+    "Model Group Alias": "模型组别名",
+    "Price Data Management": "价格数据管理",
+    "Reload Price Data": "重新加载价格数据",
+    "Refresh models": "刷新模型",
+    "Search model names...": "搜索模型名称...",
+    "Search model names…": "搜索模型名称…",
+    "Current Team Models": "当前团队模型",
+    "All Proxy Models": "全部代理模型",
+    "All Team Models": "全部团队模型",
+    "Filters": "筛选",
+    "Model ID": "模型 ID",
+    "Model Information": "模型信息",
+    "Credentials": "凭据",
+    "Defined in config": "在配置文件中定义",
+    "Manual": "手动配置",
+    "Costs": "费用",
+    "Rows per page": "每页行数",
+    "No models found": "未找到模型",
+    "Loading models…": "正在加载模型…",
+    "Clear Selection": "清空选择",
+    "Run Selected Checks": "检测选中项",
+    "Run All Checks": "检测全部",
+    "Run Health Check": "运行健康检查",
+    "Re-run Health Check": "重新检测",
+    "Last Check": "上次检测",
+    "Last Success": "上次成功",
+    "Error Details": "错误详情",
+    "Response Details": "响应详情",
+    "Health check failed": "健康检查失败",
+    "Health check passed successfully": "健康检查通过",
+    "Check in progress...": "正在检测...",
+    "Checking...": "检测中...",
+    "Store Model in DB": "将模型存入数据库",
+    "Routes to": "路由至",
+    "Default model": "默认模型",
+    "Created": "创建时间",
+    "Public Name": "对外名称",
+    "LiteLLM Model": "LiteLLM 模型",
+    "Input Cost": "输入单价",
+    "Output Cost": "输出单价",
+    "Max Tokens": "最大 Token",
+    "Context Window": "上下文窗口",
+    "Test Model": "测试模型",
+    "Manage virtual keys for API access and authentication": "管理用于 API 访问与鉴权的虚拟密钥",
+    "Interactive playground for testing LLM requests": "用于测试大模型请求的交互式演练场",
+    "Configure and manage LLM models and endpoints": "配置与管理大模型及端点",
+    "Create and manage AI agents": "创建与管理 AI 智能体",
+    "Manage agentic resources: agents, workflow runs, and memory": "管理智能体资源：智能体、工作流与记忆",
+    "Configure Model Context Protocol servers": "配置模型上下文协议（MCP）服务",
+    "Set up content moderation and safety guardrails": "配置内容审核与安全护栏",
+    "Define access control and usage policies": "定义访问控制与使用策略",
+    "Configure RAG search and retrieval tools": "配置 RAG 搜索与检索工具",
+    "Configure tool use policies and permissions": "配置工具使用策略与权限",
+    "Manage vector databases for embeddings": "管理用于向量嵌入的数据库",
+    "View usage analytics and metrics": "查看用量分析与指标",
+    "Review and resolve model deprecation alerts across keys and teams": "查看并处理密钥与团队的模型弃用告警",
+    "Access request and response logs": "查看请求与响应日志",
+    "Monitor guardrail performance and view logs": "监控安全护栏性能与日志",
+    "Manage internal user accounts and permissions": "管理内部用户账号与权限",
+    "Create and manage teams for access control": "创建与管理团队以控制访问权限",
+    "Manage organizations and their members": "管理组织及成员",
+    "Manage projects within teams": "管理团队下的项目",
+    "Manage access groups for role-based permissions": "管理基于角色的访问组",
+    "Set and monitor spending budgets": "设置与监控消费预算",
+    "Browse API documentation and endpoints": "浏览 API 文档与端点",
+    "Explore available AI models and providers": "浏览可用 AI 模型与提供商",
+    "Access tutorials and documentation": "访问教程与文档",
+    "Configure response caching and coordination Redis settings": "配置响应缓存与协调 Redis",
+    "Set up request transformation rules": "配置请求转换规则",
+    "Track and analyze API costs": "追踪与分析 API 成本",
+    "Customize dashboard appearance": "自定义管理台外观",
+    "Organize resources with tags": "使用标签整理资源",
+    "Manage and version prompt templates": "管理与版本化提示词模板",
+    "Configure routing and load balancing settings": "配置路由与负载均衡设置",
+    "Set up logging and alert configurations": "配置日志与告警",
+    "Access admin panel and settings": "访问管理面板与设置",
+    "Overall": "总览",
+    "Prompt Compression": "提示词压缩",
+    "Prompt Caching": "提示词缓存",
+    "Global View": "全局视图",
+    "My Usage": "我的用量",
+    "Tag": "标签",
+    "Model Activity": "模型活跃度",
+    "Spend by Team": "按团队花费",
+    "Spend by Model": "按模型花费",
+    "Spend by Key": "按密钥花费",
+    "Top Models": "热门模型",
+    "Top Users": "活跃用户",
+    "Top Teams": "活跃团队",
+    "Cache Hits": "缓存命中",
+    "Cache Hit Rate": "缓存命中率",
+    "Request ID": "请求 ID",
+    "Session ID": "会话 ID",
+    "Trace ID": "追踪 ID",
+    "Start Time": "开始时间",
+    "End Time": "结束时间",
+    "Response Time": "响应耗时",
+    "Time to First Token": "首 Token 延迟",
+    "Unnamed key": "未命名密钥",
+    "Loading keys...": "正在加载密钥...",
+    "No virtual key assigned to this agent.": "该智能体尚未分配虚拟密钥。",
+    "Open": "打开",
+    "Run": "运行",
+    "Run now": "立即运行",
+    "Run details": "运行详情",
+    "Inspect": "查看详情",
+    "Reload": "重新加载",
+    "Continue": "继续",
+    "Unavailable": "不可用",
+    "Not set": "未设置",
+    "Check configuration": "检查配置",
+    "Beta": "测试版",
+    "New": "新",
+    "Admin Viewer": "只读管理员",
+    "Org Admin": "组织管理员",
+    "App Owner": "应用负责人",
+    "Key Prefix": "密钥前缀",
+    "Token": "令牌",
+    "Secret Key": "密钥",
+    "Edit Budget": "编辑预算",
+    "Delete Budget": "删除预算",
+    "Reset Settings": "重置设置",
+    "All Organizations": "全部组织",
+    "All Projects": "全部项目",
+    "All Tags": "全部标签",
+    "No results": "暂无结果",
+    "No logs found": "暂无日志",
+    "No keys found": "暂无密钥",
+    "No teams found": "暂无团队",
+    "No users found": "暂无用户",
+    "No organizations found": "暂无组织",
+    "No budgets found": "暂无预算",
+    "No alerts found": "暂无告警",
+    "Last Updated": "最后更新",
+    "Version": "版本"
   },
   "patterns": [
     {
@@ -374,6 +604,22 @@
     {
       "regex": "^(\\d+) teams?$",
       "replace": "$1 个团队"
+    },
+    {
+      "regex": "^To access these models, create a Virtual Key.*$",
+      "replace": "如需访问这些模型，请创建未限定模型的虚拟密钥，或为团队/密钥分配对应模型。"
+    },
+    {
+      "regex": "^Last Refreshed: (.+)$",
+      "replace": "上次刷新：$1"
+    },
+    {
+      "regex": "^No results for [“\"'](.+)[”\"']$",
+      "replace": "未找到“$1”的相关结果"
+    },
+    {
+      "regex": "^(\\d+)\\s+rows?$",
+      "replace": "$1 行"
     }
   ]
 };
@@ -387,12 +633,23 @@
     replace: p.replace,
   }));
 
-  const SKIP_TAGS = new Set([
+  const SKIP_TEXT_TAGS = new Set([
     'CODE',
     'PRE',
     'SCRIPT',
     'STYLE',
     'TEXTAREA',
+    'INPUT',
+    'NOSCRIPT',
+    'SVG',
+    'PATH',
+    'MATH',
+  ]);
+  const SKIP_ATTR_TAGS = new Set([
+    'CODE',
+    'PRE',
+    'SCRIPT',
+    'STYLE',
     'NOSCRIPT',
     'SVG',
     'PATH',
@@ -409,7 +666,7 @@
   } catch (_) {}
 
   function shouldSkipString(s) {
-    if (!s || s.length > 120) return true;
+    if (!s || s.length > 180) return true;
     if (/^sk-[A-Za-z0-9_-]{8,}/.test(s)) return true;
     if (/^https?:\/\//.test(s)) return true;
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(s)) return true;
@@ -441,10 +698,10 @@
     return lead + hit + tail;
   }
 
-  function isSkippedElement(el) {
+  function isSkippedForText(el) {
     let cur = el;
     while (cur && cur.nodeType === 1) {
-      if (SKIP_TAGS.has(cur.tagName)) return true;
+      if (SKIP_TEXT_TAGS.has(cur.tagName)) return true;
       if (cur.hasAttribute && (cur.hasAttribute('data-no-i18n') || cur.id === 'litellm-zh-toggle')) {
         return true;
       }
@@ -454,9 +711,21 @@
     return false;
   }
 
+  function isSkippedForAttr(el) {
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      if (SKIP_ATTR_TAGS.has(cur.tagName)) return true;
+      if (cur.hasAttribute && (cur.hasAttribute('data-no-i18n') || cur.id === 'litellm-zh-toggle')) {
+        return true;
+      }
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
   function processTextNode(node) {
     const parent = node.parentElement;
-    if (!parent || isSkippedElement(parent)) return;
+    if (!parent || isSkippedForText(parent)) return;
 
     const current = node.nodeValue;
     if (!origText.has(node)) {
@@ -483,7 +752,7 @@
   }
 
   function processElementAttrs(el) {
-    if (!el || el.nodeType !== 1 || isSkippedElement(el)) return;
+    if (!el || el.nodeType !== 1 || isSkippedForAttr(el)) return;
     let map = origAttrs.get(el);
     for (const attr of ATTRS) {
       if (!el.hasAttribute(attr)) continue;

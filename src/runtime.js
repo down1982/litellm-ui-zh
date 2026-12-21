@@ -13,12 +13,23 @@
     replace: p.replace,
   }));
 
-  const SKIP_TAGS = new Set([
+  const SKIP_TEXT_TAGS = new Set([
     'CODE',
     'PRE',
     'SCRIPT',
     'STYLE',
     'TEXTAREA',
+    'INPUT',
+    'NOSCRIPT',
+    'SVG',
+    'PATH',
+    'MATH',
+  ]);
+  const SKIP_ATTR_TAGS = new Set([
+    'CODE',
+    'PRE',
+    'SCRIPT',
+    'STYLE',
     'NOSCRIPT',
     'SVG',
     'PATH',
@@ -35,7 +46,7 @@
   } catch (_) {}
 
   function shouldSkipString(s) {
-    if (!s || s.length > 120) return true;
+    if (!s || s.length > 180) return true;
     if (/^sk-[A-Za-z0-9_-]{8,}/.test(s)) return true;
     if (/^https?:\/\//.test(s)) return true;
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(s)) return true;
@@ -67,10 +78,10 @@
     return lead + hit + tail;
   }
 
-  function isSkippedElement(el) {
+  function isSkippedForText(el) {
     let cur = el;
     while (cur && cur.nodeType === 1) {
-      if (SKIP_TAGS.has(cur.tagName)) return true;
+      if (SKIP_TEXT_TAGS.has(cur.tagName)) return true;
       if (cur.hasAttribute && (cur.hasAttribute('data-no-i18n') || cur.id === 'litellm-zh-toggle')) {
         return true;
       }
@@ -80,9 +91,21 @@
     return false;
   }
 
+  function isSkippedForAttr(el) {
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      if (SKIP_ATTR_TAGS.has(cur.tagName)) return true;
+      if (cur.hasAttribute && (cur.hasAttribute('data-no-i18n') || cur.id === 'litellm-zh-toggle')) {
+        return true;
+      }
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
   function processTextNode(node) {
     const parent = node.parentElement;
-    if (!parent || isSkippedElement(parent)) return;
+    if (!parent || isSkippedForText(parent)) return;
 
     const current = node.nodeValue;
     if (!origText.has(node)) {
@@ -109,7 +132,7 @@
   }
 
   function processElementAttrs(el) {
-    if (!el || el.nodeType !== 1 || isSkippedElement(el)) return;
+    if (!el || el.nodeType !== 1 || isSkippedForAttr(el)) return;
     let map = origAttrs.get(el);
     for (const attr of ATTRS) {
       if (!el.hasAttribute(attr)) continue;
