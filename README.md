@@ -32,9 +32,9 @@ LiteLLM 发版频率极高（几乎每周都有更新）。虽然 v1.110+ 已内
 ### 方式二：团队服务端统一部署（Nginx `sub_filter`）
 
 1. 将 `dist/litellm-zh.js` 挂载到 Nginx 容器（如 `/etc/nginx/static/litellm-zh.js`）
-2. 参考 [`nginx/litellm-zh.conf`](nginx/litellm-zh.conf) 配置（推荐开启 `gzip on;` 并带 `?v=1.0.0` 查询参数防缓存）：
+2. 参考 [`nginx/litellm-zh.conf`](nginx/litellm-zh.conf) 配置（推荐开启 `gzip on;` 并带 `?v=1.0.1` 查询参数防缓存）：
    - API / SSE 路由直接透传（`proxy_buffering off`，不做任何内容改写）
-   - 仅对 HTML 页面响应通过 `sub_filter` 在 `</body>` 前注入 `<script src="/_zh/litellm-zh.js?v=1.0.0" defer></script>`
+   - 仅对 HTML 页面响应通过 `sub_filter` 在 `</body>` 前注入 `<script src="/_zh/litellm-zh.js?v=1.0.1" defer></script>`
 
 ## 本地开发与构建
 
@@ -46,8 +46,8 @@ npm run build
 
 ## 术语与 PR 规范
 
-- 统一术语：`Virtual Keys` → `虚拟密钥`、`Guardrails` → `安全护栏`、`Policies` → `策略`、`Usage` → `用量统计`、`Auto Router` → `自动路由`
-- 不翻译品牌名、协议缩写与技术枚举（如 `MCP`、`SSO`、`RPM`、`TPM`、`OpenTelemetry`）
+- 统一术语：`Guardrails` → `安全护栏`、`Policies` → `策略`、`Usage` → `用量统计`、`Auto Router` → `自动路由`
+- 不翻译品牌名、协议缩写与技术枚举（如 `MCP`、`SSO`、`RPM`、`TPM`、`OpenTelemetry`），以及 **`Virtual Key` / `Virtual Keys`**（与官方文档保持一致，故意保留英文）
 - 提交 PR 前请确保运行过 `npm run build` 并同步提交更新后的 `dist/`
 
 ## License

@@ -1,7 +1,6 @@
 {
   "exact": {
     "Home": "首页",
-    "Virtual Keys": "虚拟密钥",
     "API Keys": "API 密钥",
     "Keys": "密钥",
     "Test Key": "测试密钥",
@@ -279,7 +278,7 @@
     "Model List": "模型列表",
     "Add Key": "添加密钥",
     "Key Details": "密钥详情",
-    "Virtual Key Details": "虚拟密钥详情",
+    "Virtual Key Details": "Virtual Key 详情",
     "Model Settings": "模型设置",
     "Advanced Settings": "高级设置",
     "Security Settings": "安全设置",
@@ -364,10 +363,10 @@
     "Press": "按",
     "to search or jump to a page": "搜索或跳转页面",
     "Command palette": "命令面板",
-    "Search for a page, an action or a virtual key": "搜索页面、操作或虚拟密钥",
+    "Search for a page, an action or a virtual key": "搜索页面、操作或 Virtual Key",
     "Search pages and actions…": "搜索页面与操作…",
     "Search keys by alias or ID…": "按别名或 ID 搜索密钥…",
-    "Search virtual keys": "搜索虚拟密钥",
+    "Search virtual keys": "搜索 Virtual Keys",
     "Find a key by alias or ID": "按别名或 ID 查找密钥",
     "Recent keys": "最近使用的密钥",
     "No recent keys": "暂无最近密钥",
@@ -386,7 +385,7 @@
     "Spend overview": "花费概览",
     "Cost by model": "按模型看成本",
     "Find savings": "寻找省钱空间",
-    "Create New Virtual Key": "新建虚拟密钥",
+    "Create New Virtual Key": "新建 Virtual Key",
     "What's new in LiteLLM?": "LiteLLM 最新动态",
     "Leaderboard": "排行榜",
     "Updates": "更新动态",
@@ -466,7 +465,7 @@
     "Max Tokens": "最大 Token",
     "Context Window": "上下文窗口",
     "Test Model": "测试模型",
-    "Manage virtual keys for API access and authentication": "管理用于 API 访问与鉴权的虚拟密钥",
+    "Manage virtual keys for API access and authentication": "管理用于 API 访问与鉴权的 Virtual Keys",
     "Interactive playground for testing LLM requests": "用于测试大模型请求的交互式演练场",
     "Configure and manage LLM models and endpoints": "配置与管理大模型及端点",
     "Create and manage AI agents": "创建与管理 AI 智能体",
@@ -523,7 +522,7 @@
     "Time to First Token": "首 Token 延迟",
     "Unnamed key": "未命名密钥",
     "Loading keys...": "正在加载密钥...",
-    "No virtual key assigned to this agent.": "该智能体尚未分配虚拟密钥。",
+    "No virtual key assigned to this agent.": "该智能体尚未分配 Virtual Key。",
     "Open": "打开",
     "Run": "运行",
     "Run now": "立即运行",
@@ -605,7 +604,11 @@
     "or": "或",
     ", or try them in the Decisions playground.": "调用，或在决策演练场中试用。",
     "Model Access Group Budgets": "模型访问组预算",
-    "Virtual Keys page.": "虚拟密钥页面。"
+    "Virtual Keys page.": "Virtual Keys 页面。",
+    "Virtual Keys": "Virtual Keys",
+    "Virtual Key": "Virtual Key",
+    "virtual keys": "virtual keys",
+    "virtual key": "virtual key"
   },
   "patterns": [
     {
@@ -650,7 +653,7 @@
     },
     {
       "regex": "^To access these models, create a Virtual Key.*$",
-      "replace": "如需访问这些模型，请创建未限定模型的虚拟密钥，或为团队/密钥分配对应模型。"
+      "replace": "如需访问这些模型，请创建未限定模型的 Virtual Key，或为团队/密钥分配对应模型。"
     },
     {
       "regex": "^Last Refreshed: (.+)$",

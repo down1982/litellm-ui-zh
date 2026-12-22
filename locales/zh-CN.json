@@ -321,9 +321,9 @@
       "outputCostPerToken": "每 Token 输出成本"
     },
     "virtualKeys": {
-      "title": "虚拟密钥",
+      "title": "Virtual Keys",
       "loading": "正在加载密钥...",
-      "empty": "该智能体尚未分配虚拟密钥。",
+      "empty": "该智能体尚未分配 Virtual Key。",
       "unnamed": "未命名密钥"
     },
     "table": {
@@ -397,7 +397,7 @@
       "description": "可供组织使用的 A2A 规范智能体列表。前往 AI Hub 将智能体设为公开。",
       "authAlert": {
         "title": "智能体如何进行身份验证？",
-        "description": "智能体可以使用虚拟密钥，或通过 JWT 使用受信任的身份提供商进行身份验证。在添加或编辑智能体时配置身份绑定。JWT 身份验证不需要虚拟密钥。"
+        "description": "智能体可以使用 Virtual Key，或通过 JWT 使用受信任的身份提供商进行身份验证。在添加或编辑智能体时配置身份绑定。JWT 身份验证不需要 Virtual Key。"
       },
       "addAgent": "添加新智能体",
       "deleteDialog": {
@@ -603,7 +603,7 @@
           "hint": "选择要创建的代理类型",
           "notListed": "未列出？",
           "genericBadge": "通用",
-          "customDescription": "适用于使用身份提供商或虚拟密钥的出站代理"
+          "customDescription": "适用于使用身份提供商或 Virtual Key 的出站代理"
         },
         "custom": {
           "agentName": {
@@ -623,9 +623,9 @@
         "agentNameFallback": "your-agent",
         "team": {
           "label": "分配到团队",
-          "hint": "可选：为虚拟密钥选择一个团队。代理身份及其权限单独管理。"
+          "hint": "可选：为 Virtual Key 选择一个团队。代理身份及其权限单独管理。"
         },
-        "entraNotice": "此代理将使用 Microsoft Entra ID 进行身份验证。您可以跳过虚拟密钥创建。",
+        "entraNotice": "此代理将使用 Microsoft Entra ID 进行身份验证。您可以跳过 Virtual Key 创建。",
         "createNew": {
           "title": "为此代理创建新密钥",
           "description": "专用于此代理的密钥。",
@@ -650,7 +650,7 @@
         "title": "代理已创建！",
         "keyAssigned": "密钥 <alias/> 已分配给此代理。",
         "entraConfigured": "Microsoft Entra ID 已配置。发送经过身份验证的代理请求以验证连接。",
-        "noKey": "未分配密钥。您可以从虚拟密钥页面创建一个。"
+        "noKey": "未分配密钥。您可以从 Virtual Keys 页面创建一个。"
       },
       "dialog": {
         "logoLabel": "代理",
@@ -2101,7 +2101,7 @@
   },
   "keyDetail": {
     "keyInfoView": {
-      "backToKeys": "返回虚拟密钥",
+      "backToKeys": "返回密钥列表",
       "keyNotFound": "未找到密钥",
       "toasts": {
         "softBudgetNotFinite": "软预算必须是有限数字",
@@ -2120,14 +2120,14 @@
         "unlimited": "无限制"
       },
       "header": {
-        "defaultKeyName": "虚拟密钥",
+        "defaultKeyName": "Virtual Key",
         "never": "永不过期",
         "enterpriseOnly": "这是 LiteLLM 企业版功能，需要有效的密钥才能使用。"
       },
       "deleteModal": {
         "title": "删除密钥",
         "alert": "此操作不可逆，将立即撤销所有使用该密钥的应用程序的访问权限。",
-        "message": "确定要删除此虚拟密钥吗？",
+        "message": "确定要删除此 Virtual Key 吗？",
         "informationTitle": "密钥信息",
         "keyAlias": "密钥别名",
         "keyId": "密钥 ID",
@@ -2238,7 +2238,7 @@
       }
     },
     "keyInfoHeader": {
-      "backToKeys": "返回虚拟密钥",
+      "backToKeys": "返回密钥列表",
       "user": {
         "label": "用户",
         "alias": "用户别名",
@@ -2458,14 +2458,14 @@
         "deleted": "已删除"
       },
       "loadingKey": "正在加载密钥...",
-      "title": "虚拟密钥",
+      "title": "Virtual Keys",
       "description": "所有用于向网关验证请求的密钥。",
       "loading": "正在加载密钥...",
       "empty": "暂无密钥",
       "searchPlaceholder": "按密钥别名或 ID 搜索…",
       "filters": {
         "title": "筛选",
-        "description": "筛选虚拟密钥",
+        "description": "筛选 Virtual Keys",
         "team": "团队",
         "teamPlaceholder": "选择团队…",
         "teamEmpty": "暂无团队",
@@ -2487,14 +2487,14 @@
       "expiredDurationRequired": "过期密钥必须填写过期时间"
     },
     "toasts": {
-      "regenerated": "虚拟密钥重新生成成功"
+      "regenerated": "Virtual Key 重新生成成功"
     },
-    "title": "重新生成虚拟密钥",
+    "title": "重新生成 Virtual Key",
     "result": {
       "saveNow": "请立即保存，之后将无法再次查看",
       "keyAlias": "密钥别名",
       "noAlias": "未设置别名",
-      "virtualKey": "虚拟密钥"
+      "virtualKey": "Virtual Key"
     },
     "form": {
       "keyAlias": "密钥别名",
@@ -2553,7 +2553,7 @@
     },
     "owner": {
       "label": "归属",
-      "tooltip": "选择此虚拟密钥的所有者",
+      "tooltip": "选择此 Virtual Key 的所有者",
       "you": "您",
       "serviceAccount": "服务账号",
       "anotherUser": "其他用户",
@@ -2593,7 +2593,7 @@
       "label": "项目",
       "tooltip": "将此密钥分配给项目。选择项目后，团队将锁定为该项目所属的团队。"
     },
-    "teamRequiredNotice": "请选择团队以继续配置您的虚拟密钥。如果看不到任何团队，请联系代理管理员为您授予模型访问权限或将您添加到团队中。",
+    "teamRequiredNotice": "请选择团队以继续配置您的 Virtual Key。如果看不到任何团队，请联系代理管理员为您授予模型访问权限或将您添加到团队中。",
     "keyName": {
       "label": "密钥名称",
       "serviceAccountLabel": "服务账号 ID",
@@ -2775,7 +2775,7 @@
     "toasts": {
       "makingApiCall": "正在发起 API 调用",
       "selectAgent": "请选择一个智能体",
-      "created": "虚拟密钥已创建",
+      "created": "Virtual Key 已创建",
       "userSearchFailed": "搜索用户失败"
     },
     "errors": {
@@ -3813,7 +3813,7 @@
           "description": "托管 Headroom 压缩服务的 URL"
         },
         "defaultOn": "应用于所有请求",
-        "enterpriseNotice": "对所有请求应用压缩对所有用户可用。按虚拟密钥或团队选择性启用是 LiteLLM 企业版功能。在<pricing>此处</pricing>获取试用密钥",
+        "enterpriseNotice": "对所有请求应用压缩对所有用户可用。按 Virtual Key 或团队选择性启用是 LiteLLM 企业版功能。在<pricing>此处</pricing>获取试用密钥",
         "submit": "添加安全护栏"
       },
       "toasts": {
@@ -3891,14 +3891,14 @@
       "nouns": {
         "model": "模型",
         "key": "密钥",
-        "virtualKey": "虚拟密钥"
+        "virtualKey": "virtual key"
       },
       "keyLoadFailed": "无法加载此范围的密钥用量。",
       "empty": "此范围内没有 {{noun}} 用量。",
       "title": "按 {{dimension}} 的缓存泄漏",
       "description": "发送大量未缓存输入且缓存命中率低的 {{subject}} 很可能未使用提示缓存。潜在节省为近似值：未缓存输入按你的缓存流量每个缓存 token 的净收益（扣除缓存写入溢价后）计价。",
       "tabs": {
-        "byKey": "按虚拟密钥",
+        "byKey": "按 Virtual Key",
         "byModel": "按模型"
       },
       "loading": "加载中..."
@@ -5228,7 +5228,7 @@
           "description": "启用后，用户搜索端点将按组织限制结果。关闭时，任何已认证用户均可搜索所有用户。"
         },
         "disableCustomApiKeys": {
-          "label": "禁止自定义虚拟密钥值",
+          "label": "禁止自定义 Virtual Key 值",
           "description": "若启用，用户无法指定自定义密钥值，所有密钥必须自动生成。"
         }
       },
@@ -5697,12 +5697,12 @@
       "confirmChange": "确认更改"
     },
     "actions": {
-      "keyCreate": "创建虚拟密钥",
-      "keyUpdate": "更新虚拟密钥",
-      "keyDetachFromTeam": "从团队中移除虚拟密钥而不删除该密钥",
-      "keyDelete": "删除虚拟密钥",
-      "keyBlock": "封禁虚拟密钥",
-      "keyUnblock": "解封虚拟密钥",
+      "keyCreate": "创建 Virtual Key",
+      "keyUpdate": "更新 Virtual Key",
+      "keyDetachFromTeam": "从团队中移除 Virtual Key 而不删除该密钥",
+      "keyDelete": "删除 Virtual Keys",
+      "keyBlock": "封禁 Virtual Key",
+      "keyUnblock": "解封 Virtual Key",
       "teamCreate": "创建团队",
       "teamUpdate": "更新团队",
       "teamDelete": "删除团队",
@@ -5865,7 +5865,7 @@
         "due": "迁移截止日期 {{date}}"
       },
       "columns": {
-        "key": "虚拟密钥",
+        "key": "Virtual key",
         "team": "团队",
         "owner": "所有者",
         "tags": "使用标签",
@@ -5934,8 +5934,8 @@
       "refresh": "刷新",
       "description": "LiteLLM 的 <cacheDocs>响应缓存</cacheDocs>（例如 Redis / 内存）分析：从缓存返回而不调用 LLM 提供商的请求。提供商侧的 <promptDocs>提示缓存</promptDocs>（来自 Anthropic、OpenAI 等的缓存输入 token）不会在此显示；请查看“用量”页面的“提示缓存指标”或“日志”页面中的单个请求。",
       "filters": {
-        "virtualKeysPlaceholder": "选择虚拟密钥",
-        "noVirtualKeys": "未找到虚拟密钥",
+        "virtualKeysPlaceholder": "选择 Virtual Keys",
+        "noVirtualKeys": "未找到 Virtual Keys",
         "modelsPlaceholder": "选择模型",
         "noModels": "未找到模型"
       },
@@ -6518,7 +6518,7 @@
       "description": "选择应触发邮件通知的事件。",
       "descriptions": {
         "modelDeprecations": "在模型弃用前 30 天和 1 天，向受影响的密钥所有者和团队管理员发送邮件。使用最近 30 天的请求。默认关闭。",
-        "virtualKeyCreated": "创建新虚拟密钥时，将向用户发送包含其用户 ID 的邮件",
+        "virtualKeyCreated": "创建新 Virtual Key 时，将向用户发送包含其用户 ID 的邮件",
         "newUserInvitation": "创建新用户时，系统将向该用户的电子邮箱发送一封邮件",
         "generic": "当{{event}}时接收电子邮件通知"
       },
@@ -7651,7 +7651,7 @@
       "failed": "将智能体设为公开失败。请重试。",
       "step1Title": "选择要公开的智能体",
       "selectAll": "全选",
-      "description": "选择您希望在公共模型 Hub 上可见的智能体。用户仍需有效的虚拟密钥才能使用这些智能体。",
+      "description": "选择您希望在公共模型 Hub 上可见的智能体。用户仍需有效的 Virtual Key 才能使用这些智能体。",
       "noAgents": "没有可用的智能体。",
       "moreSkills": "另有 {{extra}} 个",
       "selectedCount_one": "已选择 <strong>{{count}}</strong> 个智能体",
@@ -7677,7 +7677,7 @@
       "failed": "将模型组设为公开失败。请重试。",
       "step1Title": "选择要公开的模型",
       "selectAll": "全选",
-      "description": "选择您希望在公共模型 Hub 上可见的模型。用户仍需有效的虚拟密钥才能使用这些模型。",
+      "description": "选择您希望在公共模型 Hub 上可见的模型。用户仍需有效的 Virtual Key 才能使用这些模型。",
       "noMatch": "没有模型匹配当前筛选条件。",
       "selectedCount_one": "已选择 <strong>{{count}}</strong> 个模型",
       "selectedCount_other": "已选择 <strong>{{count}}</strong> 个模型",
@@ -8005,7 +8005,7 @@
       },
       "items": {
         "home": "首页",
-        "virtualKeys": "虚拟密钥",
+        "virtualKeys": "Virtual Keys",
         "playground": "测试演练场",
         "modelsAndEndpoints": "模型与端点",
         "agentic": "智能体能力",
@@ -8053,7 +8053,7 @@
     },
     "pageDescriptions": {
       "home": "用量概览、近期发布和博客更新",
-      "apiKeys": "管理用于 API 访问与鉴权的虚拟密钥",
+      "apiKeys": "管理用于 API 访问与鉴权的 Virtual Keys",
       "llmPlayground": "用于测试大模型请求的交互式演练场",
       "models": "配置与管理大模型及端点",
       "agents": "创建与管理 AI 智能体",
@@ -8263,7 +8263,7 @@
     },
     "commandPalette": {
       "title": "命令面板",
-      "description": "搜索页面、操作或虚拟密钥",
+      "description": "搜索页面、操作或 Virtual Key",
       "types": {
         "key": "键",
         "page": "页面",
@@ -8281,16 +8281,16 @@
         "recentKeys": "最近使用的密钥"
       },
       "searchKeys": {
-        "title": "搜索虚拟密钥",
+        "title": "搜索 Virtual Keys",
         "subtitle": "按别名或 ID 查找密钥"
       },
       "unnamedKey": "未命名密钥",
       "filterKeys": {
         "title": "按“{{query}}”筛选密钥表格",
-        "subtitle": "打开应用此搜索的虚拟密钥"
+        "subtitle": "打开应用此搜索的 Virtual Keys"
       },
       "label": "搜索",
-      "virtualKeys": "虚拟密钥",
+      "virtualKeys": "Virtual Keys",
       "placeholder": {
         "keys": "按别名或 ID 搜索密钥…",
         "global": "搜索页面与操作…"
@@ -8533,7 +8533,7 @@
   "home": {
     "page": {
       "title": "首页",
-      "createKey": "新建虚拟密钥",
+      "createKey": "新建 Virtual Key",
       "usageAria": "使用情况，过去 {{days}} 天",
       "usageFailed": "加载用量失败",
       "retry": "重试",
@@ -8730,9 +8730,9 @@
     },
     "createdKeyDisplay": {
       "saveWarning": "请将此密钥保存在安全且易于访问的地方。出于安全原因，<bold>您将无法再通过 LiteLLM 账户查看它</bold>。如果丢失此密钥，您将需要重新生成一个。",
-      "virtualKey": "虚拟密钥：",
+      "virtualKey": "Virtual Key：",
       "copied": "已复制！",
-      "copyVirtualKey": "复制虚拟密钥",
+      "copyVirtualKey": "复制 Virtual Key",
       "gatewayUrl": "网关 URL：",
       "copyUrl": "复制 URL",
       "agentInstructions": "Agent 指令",
@@ -9306,7 +9306,7 @@
         "rotateFailed": "密钥轮换失败"
       },
       "title": "你的 API 密钥",
-      "description": "查看你的虚拟密钥和花费",
+      "description": "查看你的 Virtual Keys 和花费",
       "descriptionRotate": "。轮换密钥以生成新凭据，同时可选择在宽限期内保留旧密钥有效",
       "columns": {
         "key": "键",
@@ -9485,7 +9485,7 @@
     },
     "connected": {
       "workspaceLinked": "工作区已关联",
-      "keyIssued": "虚拟密钥已签发",
+      "keyIssued": "Virtual Key 已签发",
       "modelsAvailable": "可通过 LiteLLM 使用的模型",
       "badge": "已连接",
       "title": "Moyai 已连接",
@@ -9577,7 +9577,7 @@
           "openai": "OpenAI SDK",
           "azure": "Azure SDK",
           "copyLabel": "代码",
-          "description": "从你自己的应用发送此请求。将 YOUR_LITELLM_API_KEY 替换为虚拟密钥"
+          "description": "从你自己的应用发送此请求。将 YOUR_LITELLM_API_KEY 替换为 Virtual Key"
         },
         "tabs": {
           "trace": "追踪",
@@ -9654,7 +9654,7 @@
       "settings": {
         "keySources": {
           "session": "当前 UI 会话",
-          "custom": "虚拟密钥",
+          "custom": "Virtual key",
           "label": "发送为"
         },
         "tags": {
@@ -9689,9 +9689,9 @@
         },
         "trigger": "设置",
         "virtualKey": {
-          "label": "虚拟密钥",
-          "placeholder": "粘贴虚拟密钥",
-          "hint": "选择一个虚拟密钥，测试其可访问的内容"
+          "label": "Virtual key",
+          "placeholder": "粘贴 Virtual Key",
+          "hint": "选择一个 Virtual Key，测试其可访问的内容"
         },
         "toggles": {
           "stream": "流式响应",
@@ -9760,13 +9760,13 @@
         "cancelled": "请求已取消",
         "missingTool": "选择一个 MCP 服务器和一个要调用的工具",
         "missingParameters": "请填写所有必填参数",
-        "missingKey": "请提供虚拟密钥或选择当前 UI 会话",
+        "missingKey": "请提供 Virtual Key 或选择当前 UI 会话",
         "attachmentFailed": "处理附件失败。请重试。"
       },
       "page": {
         "models": {
           "failed": "无法为此密钥加载模型",
-          "needsKey": "输入虚拟密钥以加载模型",
+          "needsKey": "输入 Virtual Key 以加载模型",
           "empty": "此端点没有可用模型",
           "label": "模型",
           "placeholder": "选择模型"
@@ -10006,13 +10006,13 @@
         "email": "起草一封请求会面的礼貌邮件"
       },
       "toasts": {
-        "missingKey": "请提供虚拟密钥或选择当前 UI 会话"
+        "missingKey": "请提供 Virtual Key 或选择当前 UI 会话"
       },
       "header": {
-        "keySource": "虚拟密钥来源",
-        "virtualKey": "虚拟密钥",
+        "keySource": "Virtual Key 来源",
+        "virtualKey": "Virtual Key",
         "currentSession": "当前 UI 会话",
-        "keyPlaceholder": "输入虚拟密钥",
+        "keyPlaceholder": "输入 Virtual Key",
         "endpoint": "端点",
         "clearAll": "清除所有聊天",
         "addComparison": "添加比较",
@@ -10066,7 +10066,7 @@
         "proxyBaseUrl": "代理基础 URL",
         "callYourAgent": "调用你的智能体（cURL）",
         "createKeyTitle": "为此智能体创建密钥",
-        "createKeyDescription": "创建一个只能调用此智能体的虚拟密钥。该密钥将限定于你（user_id），并仅限于模型 <model/>。",
+        "createKeyDescription": "创建一个只能调用此智能体的 Virtual Key。该密钥将限定于你（user_id），并仅限于模型 <model/>。",
         "createKeyButton": "为此智能体创建密钥",
         "keyCreationDisabled": "你的账户已禁用密钥创建。",
         "keyCreated": "密钥已创建。它显示在上方的 cURL 示例中——复制该代码片段即可使用。",
@@ -10075,7 +10075,7 @@
         "saveFailed": "保存智能体失败",
         "updated": "智能体更新成功",
         "updateFailed": "更新智能体失败",
-        "virtualKeyCreated": "虚拟密钥已创建。请在下方的 curl 示例中使用它。",
+        "virtualKeyCreated": "Virtual Key 已创建。请在下方的 curl 示例中使用它。",
         "keyValueMissing": "密钥已创建，但未返回密钥值",
         "createKeyFailed": "为智能体创建密钥失败",
         "deleted": "智能体已删除",
@@ -10242,19 +10242,19 @@
         "waitForSchema": "请等待工具架构加载完成",
         "fillRequiredParams": "请填写所有必填参数",
         "selectModelToSend": "发送请求前请选择模型",
-        "provideKey": "请提供虚拟密钥或选择当前 UI 会话",
+        "provideKey": "请提供 Virtual Key 或选择当前 UI 会话",
         "processImageFailed": "图片处理失败，请重试。",
         "toolExecuted": "工具执行成功。",
         "historyCleared": "聊天记录已清空。",
         "noModelsForKey": "此密钥没有可用的模型",
         "modelsLoadFailed": "无法为此密钥加载模型",
-        "enterKeyForModels": "输入虚拟密钥以加载模型",
+        "enterKeyForModels": "输入 Virtual Key 以加载模型",
         "noModelsForEndpoint": "此端点没有可用模型",
         "configurations": "配置",
-        "keySource": "虚拟密钥来源",
-        "virtualKey": "虚拟密钥",
+        "keySource": "Virtual Key 来源",
+        "virtualKey": "Virtual Key",
         "currentSession": "当前 UI 会话",
-        "customKeyPlaceholder": "输入自定义虚拟密钥",
+        "customKeyPlaceholder": "输入自定义 Virtual Key",
         "customProxyBaseUrl": "自定义代理基础 URL",
         "fill": "填充",
         "clear": "清空",
@@ -10417,7 +10417,7 @@
         "title": "cURL 请求",
         "fixIssues_one": "复制前请先修复表单标签页上的 {{count}} 个问题",
         "fixIssues_other": "复制前请先修复表单标签页上的 {{count}} 个问题",
-        "replaceKey": "将 $LITELLM_API_KEY 替换为虚拟密钥",
+        "replaceKey": "将 $LITELLM_API_KEY 替换为 Virtual Key",
         "copy": "复制 cURL"
       },
       "decisionFormControls": {
@@ -10536,10 +10536,10 @@
         "noModelsFound": "未找到决策模型",
         "addModel": "添加决策模型",
         "apiKey": "API 密钥",
-        "keySource": "虚拟密钥来源",
-        "virtualKey": "虚拟密钥",
+        "keySource": "Virtual Key 来源",
+        "virtualKey": "Virtual Key",
         "currentSession": "当前 UI 会话",
-        "virtualKeyPlaceholder": "输入虚拟密钥",
+        "virtualKeyPlaceholder": "输入 Virtual Key",
         "requestEditor": "请求编辑器",
         "requestEditorView": "请求编辑器视图",
         "formTab": "表单",
@@ -13668,9 +13668,9 @@
         "title": "LiteLLM 代理 API 集成",
         "description": "连接到 LiteLLM 代理 Responses API，实现与多个模型提供商的无缝工具集成",
         "virtualKeyCard": {
-          "title": "虚拟密钥设置",
-          "description": "配置你的 LiteLLM 代理虚拟密钥以进行身份验证",
-          "instructions": "从 LiteLLM 代理仪表板获取虚拟密钥，或联系管理员"
+          "title": "Virtual Key 设置",
+          "description": "配置你的 LiteLLM 代理 Virtual Key 以进行身份验证",
+          "instructions": "从 LiteLLM 代理仪表板获取 Virtual Key，或联系管理员"
         },
         "exampleDescription": "使用 LiteLLM 代理 Responses API 的完整 cURL 示例"
       },
@@ -15019,7 +15019,7 @@
   },
   "activityMetrics": {
     "topKeys": {
-      "title": "花费最高的虚拟密钥",
+      "title": "花费最高的 Virtual Keys",
       "loading": "正在加载热门密钥...",
       "failed": "无法加载热门密钥。",
       "retry": "重试",
@@ -15284,7 +15284,7 @@
       "successRateHint": "{{rate}}% 成功率"
     },
     "overview": {
-      "topVirtualKeys": "热门虚拟密钥",
+      "topVirtualKeys": "热门 Virtual Keys",
       "topUsersBySpend": "按花费排列的热门用户",
       "otherSeries": "其他",
       "weekOf": "{{date}} 当周"
@@ -15378,8 +15378,8 @@
     "errors": {
       "entityLabels": {
         "key": {
-          "singular": "虚拟密钥",
-          "plural": "虚拟密钥"
+          "singular": "Virtual key",
+          "plural": "Virtual keys"
         },
         "team": {
           "singular": "团队",
@@ -15475,7 +15475,7 @@
       "inspectInLogs": "在日志中查看失败请求"
     },
     "subscriptionCost": {
-      "attributionRule": "订阅费在每个起始日期落在所选日期范围内的月度账单周期内仅计费一次。固定成本与按量计费的花费并列显示，绝不会计入其中，也不会计入虚拟密钥或团队花费，或预算。",
+      "attributionRule": "订阅费在每个起始日期落在所选日期范围内的月度账单周期内仅计费一次。固定成本与按量计费的花费并列显示，绝不会计入其中，也不会计入 Virtual Key 或团队花费，或预算。",
       "card": {
         "accountNotSignedIn": "账户未在代理上登录",
         "setFee": "设置月费",
@@ -15593,7 +15593,7 @@
       "spendPerEntity": "每个 {{entity}} 的花费",
       "trackCostPer": "跟踪每个 {{entity}} 的成本",
       "noSpendData": "无 {{entity}} 花费数据",
-      "topVirtualKeys": "热门虚拟密钥",
+      "topVirtualKeys": "热门 Virtual Keys",
       "topAgents": "热门智能体",
       "topAgentsDrivingSpend": "推动花费的热门智能体",
       "providerUsage": "提供商使用情况",
@@ -15637,7 +15637,7 @@
       },
       "title": "团队内每个用户的花费",
       "downloadCsv": "下载 CSV",
-      "attributionNote": "根据花费日志按请求归属，因此包含不使用虚拟密钥的 JWT/SSO 流量",
+      "attributionNote": "根据花费日志按请求归属，因此包含不使用 Virtual Key 的 JWT/SSO 流量",
       "loadFailed": "加载每个用户的花费失败",
       "selectTeam": "选择团队以查看每个用户的花费",
       "noUserSpend": "此范围内无用户花费",
@@ -15742,7 +15742,7 @@
       "searchLabel": "搜索密钥",
       "searchPlaceholder": "搜索别名、哈希、用户 ID 或邮箱",
       "clearSearch": "清除密钥搜索",
-      "panelTitle": "虚拟密钥",
+      "panelTitle": "Virtual keys",
       "columns": {
         "key": "键",
         "spend": "花费",
@@ -16309,7 +16309,7 @@
       "tabs": {
         "overview": "概览",
         "myUser": "我的用户",
-        "virtualKeys": "虚拟密钥",
+        "virtualKeys": "Virtual Keys",
         "members": "成员",
         "memberPermissions": "成员权限",
         "settings": "设置"
@@ -16372,7 +16372,7 @@
         "enabled": "已启用",
         "disabled": "已禁用",
         "modelsTitle": "模型",
-        "virtualKeysTitle": "虚拟密钥",
+        "virtualKeysTitle": "Virtual Keys",
         "userKeys": "用户密钥： ",
         "serviceAccountKeys": "服务账号密钥： ",
         "totalKeys": "总计： ",
@@ -16663,17 +16663,17 @@
     "memberPermissions": {
       "descriptions": {
         "autoRouterManage": "成员可以为该团队创建自动路由，并编辑自己的路由配置",
-        "keyGenerate": "成员可以为该团队生成虚拟密钥",
+        "keyGenerate": "成员可以为该团队生成 Virtual Key",
         "keyServiceAccountGenerate": "成员可以为该团队生成服务账号密钥（不属于任何用户）",
-        "keyUpdate": "成员可以更新属于该团队的虚拟密钥",
-        "keyDelete": "成员可以删除属于该团队的虚拟密钥",
-        "keyInfo": "成员可以获取属于该团队的虚拟密钥信息",
-        "keyRegenerate": "成员可以重新生成属于该团队的虚拟密钥",
-        "keyIdRegenerate": "成员可以重新生成属于该团队的虚拟密钥",
-        "keyList": "成员可以列出属于该团队的虚拟密钥",
-        "keyBlock": "成员可以封禁属于该团队的虚拟密钥",
-        "keyUnblock": "成员可以解封属于该团队的虚拟密钥",
-        "keyAccessGroupAssignment": "成员可以为该团队的虚拟密钥分配访问组",
+        "keyUpdate": "成员可以更新属于该团队的 Virtual Key",
+        "keyDelete": "成员可以删除属于该团队的 Virtual Key",
+        "keyInfo": "成员可以获取属于该团队的 Virtual Key 信息",
+        "keyRegenerate": "成员可以重新生成属于该团队的 Virtual Key",
+        "keyIdRegenerate": "成员可以重新生成属于该团队的 Virtual Key",
+        "keyList": "成员可以列出属于该团队的 Virtual Keys",
+        "keyBlock": "成员可以封禁属于该团队的 Virtual Key",
+        "keyUnblock": "成员可以解封属于该团队的 Virtual Key",
+        "keyAccessGroupAssignment": "成员可以为该团队的 Virtual Keys 分配访问组",
         "teamDailyActivity": "成员可以查看所有团队使用数据（不仅限于自己的）",
         "spendLogs": "成员可以查看整个团队的花费日志（不仅限于自己的）",
         "fallback": "访问 {{permission}}"
@@ -18971,8 +18971,8 @@
     },
     "allModelsTab": {
       "personalTeam": "个人",
-      "personalHint": "要访问这些模型，请在<keys>虚拟密钥页面</keys>创建虚拟密钥，且不选择团队。",
-      "teamHint": "要访问这些模型，请在<keys>虚拟密钥页面</keys>创建虚拟密钥，并将团队选择为“<team/>”。",
+      "personalHint": "要访问这些模型，请在<keys>Virtual Key 页面</keys>创建 Virtual Key，且不选择团队。",
+      "teamHint": "要访问这些模型，请在<keys>Virtual Key 页面</keys>创建 Virtual Key，并将团队选择为“<team/>”。",
       "toasts": {
         "deleted": "模型删除成功",
         "paused": "模型已暂停",
@@ -19344,7 +19344,7 @@
   },
   "passThroughSecuritySection": {
     "title": "安全",
-    "description": "启用后，访问此端点的请求需要有效的 LiteLLM 虚拟密钥",
+    "description": "启用后，访问此端点的请求需要有效的 LiteLLM Virtual Key",
     "requireAuth": "需要 LiteLLM 身份验证"
   },
   "passThroughSettings": {
@@ -19387,7 +19387,7 @@
         "actions": "操作"
       },
       "methodsTooltip": "此端点支持的 HTTP 方法",
-      "authenticationTooltip": "调用端点需要 LiteLLM 虚拟密钥",
+      "authenticationTooltip": "调用端点需要 LiteLLM Virtual Key",
       "source": {
         "config": "配置",
         "db": "数据库"
@@ -19940,7 +19940,7 @@
         "downloadTemplate": "下载我们的 CSV 模板",
         "addUsers": "将用户信息添加到电子表格中",
         "saveAndUpload": "保存文件并在此处上传",
-        "downloadResults": "创建后，下载包含每个用户虚拟密钥的结果文件"
+        "downloadResults": "创建后，下载包含每个用户 Virtual Keys 的结果文件"
       },
       "templateColumns": {
         "title": "模板列名",
@@ -20023,7 +20023,7 @@
         "create_one": "创建 {{count}} 个用户",
         "create_other": "创建 {{count}} 个用户",
         "completeTitle": "用户创建完成",
-        "nextStep": "<emphasis>下一步：</emphasis>下载包含虚拟密钥和邀请链接的凭据文件。用户需要这些虚拟密钥才能通过 LiteLLM 发起 LLM 请求。",
+        "nextStep": "<emphasis>下一步：</emphasis>下载包含 Virtual Keys 和邀请链接的凭据文件。用户需要这些 Virtual Keys 才能通过 LiteLLM 发起 LLM 请求。",
         "table": {
           "row": "行",
           "email": "邮箱",
@@ -20241,7 +20241,7 @@
         "spend": "花费（USD）",
         "budget": "预算（USD）",
         "ssoId": "SSO ID",
-        "virtualKeys": "虚拟密钥",
+        "virtualKeys": "Virtual Keys",
         "createdAt": "创建时间",
         "updatedAt": "更新时间",
         "actions": "操作"
@@ -20249,14 +20249,14 @@
       "status": {
         "active": "运行中",
         "inactive": "未激活",
-        "scimInactiveHint": "已通过 SCIM（外部身份提供商）停用。该用户的虚拟密钥已被封锁。"
+        "scimInactiveHint": "已通过 SCIM（外部身份提供商）停用。该用户的 Virtual Keys 已被封锁。"
       },
       "ssoIdHint": "SSO ID 是用户在 SSO 提供商中的 ID。如果用户未使用 SSO，此值将为空。",
       "ssoIdHintLabel": "关于 SSO ID",
       "unlimitedBudget": "无限制",
       "keyCount_one": "键",
       "keyCount_other": "密钥",
-      "noKeys": "无虚拟密钥",
+      "noKeys": "无 Virtual Key",
       "selectRow": "选择 {{user}}",
       "rowActions": {
         "open": "打开用户操作",
