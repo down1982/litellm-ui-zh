@@ -65,6 +65,10 @@
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(s)) return true;
     if (/^[\d.,$¥€£%:\-\s/T]+Z?$/.test(s)) return true;
     if (/@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(s)) return true;
+    if (/^[a-z][a-z0-9]*(?:_[a-z0-9]+)+$/.test(s)) return true;
+    if (/^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$/.test(s)) return true;
+    if (/^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$/.test(s)) return true;
+    if (/^\/[A-Za-z0-9_./-]+$/.test(s)) return true;
     if (!/[A-Za-z]/.test(s)) return true;
     return false;
   }
@@ -213,7 +217,7 @@
   }
 
   function updateToggleButton(btn) {
-    btn.textContent = enabled ? '中文 / EN' : 'EN / 中文';
+    btn.textContent = enabled ? '中/EN' : 'EN/中';
     btn.title = enabled ? '点击切换回英文原版界面' : '点击切换为中文界面';
   }
 
@@ -225,12 +229,14 @@
     btn.setAttribute('data-no-i18n', '1');
     btn.style.cssText = [
       'position:fixed',
-      'right:14px',
-      'bottom:14px',
+      'right:0',
+      'top:50%',
+      'transform:translateY(-50%)',
       'z-index:2147483000',
-      'padding:5px 10px',
-      'border-radius:999px',
+      'padding:5px 8px 5px 10px',
+      'border-radius:999px 0 0 999px',
       'border:1px solid rgba(128,128,128,0.35)',
+      'border-right:none',
       'background:rgba(255,255,255,0.88)',
       'color:#1f2937',
       'font:500 12px/1 system-ui,-apple-system,sans-serif',

@@ -55,20 +55,39 @@ function compileInterpPattern(enStr, zhStr) {
     if (v.includes(',')) return; // skip Intl formatters like {{val, number}}
   }
 
+  // Reject adjacent variables with no static text between them
+  if (/\}\}\s*\{\{/.test(src)) return;
+
+  const NUMERIC_VAR_RE =
+    /^(?:count|num|number|n|total|shown|days?|hours?|minutes?|mins?|seconds?|secs?|ms|rows?|items?|pages?|page|limit|max|min|size|length|width|height|percent|pct|score|index|step|port|retries|attempts|remaining|used|active|unread|errors?|warnings?|failures?|findings?|results?|turns?|tokens?|requests?|models?|keys?|users?|teams?|members?|files?|selected)$|(?:Count|Num|Total|Size|Days|Hours|Minutes|Seconds|Limit|Percent|Score|Length|Width|Height)$/;
+
   // Require at least 3 static non-whitespace characters
   const staticText = src.replace(VAR_RE, '').replace(/\s+/g, '');
   if (staticText.length < 3) return;
 
+  const staticWords = src.replace(VAR_RE, ' ').match(/[A-Za-z]{2,}/g) || [];
+  const startsWithVar = /^\s*\{\{/.test(src);
+  const firstVarNumeric = startsWithVar && NUMERIC_VAR_RE.test(srcVars[0]);
+  const allVarsNumeric = srcVars.every((v) => NUMERIC_VAR_RE.test(v));
+
+  // Prevent broad glue/suffix templates from corrupting arbitrary English prose
+  if (startsWithVar && !firstVarNumeric) {
+    if (staticWords.length < 3) return;
+  } else if (!startsWithVar) {
+    if (!(staticWords.length >= 2 || (staticWords.length >= 1 && allVarsNumeric))) return;
+  }
+
   const varIndex = new Map();
   srcVars.forEach((v, i) => varIndex.set(v, i + 1));
 
-  // Build regex
+  // Build regex with tight capture groups
   let reParts = [];
   let last = 0;
   for (const m of src.matchAll(VAR_RE)) {
     const lit = src.slice(last, m.index);
     if (lit) reParts.push(escapeRegex(lit));
-    reParts.push('(.+?)');
+    const varName = m[1].trim();
+    reParts.push(NUMERIC_VAR_RE.test(varName) ? '(\\d[\\d,.]*)' : '([^.!?\\n]{1,60})');
     last = m.index + m[0].length;
   }
   const tail = src.slice(last);

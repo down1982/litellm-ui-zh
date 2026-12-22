@@ -17,9 +17,9 @@ LiteLLM 发版频率极高（几乎每周都有更新）。虽然 v1.110+ 已内
 
 - **上游零冲突**：升级 LiteLLM 官方镜像无需重新打包前端
 - **纯离线安全**：不依赖外部 CDN 或在线翻译接口，适合内网环境
-- **数据零误伤**：严格跳过 `code` / `pre` / `textarea`（正文） / `input`（值） / `sk-...` 密钥、URL、UUID、邮箱和模型 ID；保留 `<input placeholder>` 与 `<textarea placeholder>` 翻译
-- **高性能**：前缀分桶正则分发 + 翻译结果缓存，全量上万词条下仍保持毫秒级响应
-- **一键切换**：右下角悬浮 `中文 / EN` 按钮，无刷新即时切换并记忆偏好（`localStorage`）
+- **克制留白、数据零误伤**：严格跳过 `code` / `pre` / `textarea`（正文） / `input`（值） / `sk-...` 密钥、URL、UUID、邮箱、模型 ID，以及 `snake_case` / `UPPER_SNAKE_CASE` / `kebab-case` 配置键名、API 路径和后端技术说明（保持干净英文便于对照 `config.yaml` 与官方文档）；保留 `<input placeholder>` 与 `<textarea placeholder>` 翻译
+- **高性能**：前缀分桶正则分发 + 翻译结果缓存，数字占位符严格限定纯数字匹配避免半中半英误伤
+- **一键切换**：右侧边缘悬浮 `中/EN` 标签（不遮挡底部操作栏），无刷新即时切换并记忆偏好（`localStorage`）
 
 ## 使用方式
 
@@ -32,9 +32,9 @@ LiteLLM 发版频率极高（几乎每周都有更新）。虽然 v1.110+ 已内
 ### 方式二：团队服务端统一部署（Nginx `sub_filter`）
 
 1. 将 `dist/litellm-zh.js` 挂载到 Nginx 容器（如 `/etc/nginx/static/litellm-zh.js`）
-2. 参考 [`nginx/litellm-zh.conf`](nginx/litellm-zh.conf) 配置（推荐开启 `gzip on;` 并带 `?v=1.0.1` 查询参数防缓存）：
+2. 参考 [`nginx/litellm-zh.conf`](nginx/litellm-zh.conf) 配置（推荐开启 `gzip on;` 并带 `?v=1.0.2` 查询参数防缓存）：
    - API / SSE 路由直接透传（`proxy_buffering off`，不做任何内容改写）
-   - 仅对 HTML 页面响应通过 `sub_filter` 在 `</body>` 前注入 `<script src="/_zh/litellm-zh.js?v=1.0.1" defer></script>`
+   - 仅对 HTML 页面响应通过 `sub_filter` 在 `</body>` 前注入 `<script src="/_zh/litellm-zh.js?v=1.0.2" defer></script>`
 
 ## 本地开发与构建
 
