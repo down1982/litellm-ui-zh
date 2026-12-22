@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         LiteLLM 管理台汉化 (litellm-ui-zh)
 // @namespace    https://github.com/down1982/litellm-ui-zh
-// @version      1.0.2
+// @version      1.0.3
 // @description  Complete non-invasive Chinese (zh-CN) UI localization overlay for LiteLLM Proxy Admin Dashboard
 // @author       down1982
 // @license      MIT
@@ -11,7 +11,7 @@
 // @run-at       document-idle
 // ==/UserScript==
 
-/*! litellm-ui-zh v1.0.2 | MIT License | https://github.com/down1982/litellm-ui-zh */
+/*! litellm-ui-zh v1.0.3 | MIT License | https://github.com/down1982/litellm-ui-zh */
 (function () {
   'use strict';
 
@@ -65,6 +65,22 @@
   const ATTRS = ['placeholder', 'title', 'aria-label'];
   const origText = new WeakMap();
   const origAttrs = new WeakMap();
+
+  const scriptEl =
+    document.currentScript ||
+    document.querySelector('script[src*="litellm-zh"]');
+  const currencyAttr =
+    (scriptEl && scriptEl.getAttribute && scriptEl.getAttribute('data-currency')) ||
+    (typeof window !== 'undefined' && window.__LITELLM_ZH_CURRENCY__) ||
+    '';
+  const USE_CNY = /^(cny|rmb|¥)$/i.test(String(currencyAttr).trim());
+  const CURRENCY_SYM_RE = /\bUS\$|(?<![A-Za-z0-9_])\$(?=\s*[-+]?\d)/g;
+  const CURRENCY_CODE_RE = /(?<=\()USD(?=\))|\bUSD\b(?=\s*\/|\s*$)/g;
+
+  function applyCurrency(str) {
+    if (!USE_CNY || !str) return str;
+    return str.replace(CURRENCY_SYM_RE, '¥').replace(CURRENCY_CODE_RE, 'CNY');
+  }
 
   let enabled = true;
   try {
@@ -152,6 +168,12 @@
     return false;
   }
 
+  function computeOutput(base) {
+    let next = enabled ? (translateString(base) ?? base) : base;
+    if (USE_CNY) next = applyCurrency(next);
+    return next;
+  }
+
   function processTextNode(node) {
     const parent = node.parentElement;
     if (!parent || isSkippedForText(parent)) return;
@@ -159,24 +181,20 @@
     const current = node.nodeValue;
     if (!origText.has(node)) {
       origText.set(node, current);
-    } else if (enabled) {
+    } else {
       const prevOrig = origText.get(node);
-      const prevTranslated = translateString(prevOrig);
-      if (current !== prevOrig && current !== prevTranslated) {
+      const prevOut = computeOutput(prevOrig);
+      const prevCnyOnly = USE_CNY ? applyCurrency(prevOrig) : prevOrig;
+      const prevZhOnly = translateString(prevOrig) ?? prevOrig;
+      if (current !== prevOrig && current !== prevOut && current !== prevCnyOnly && current !== prevZhOnly) {
         origText.set(node, current);
       }
-    } else {
-      origText.set(node, current);
     }
 
     const base = origText.get(node);
-    if (enabled) {
-      const next = translateString(base);
-      if (next !== null && node.nodeValue !== next) {
-        node.nodeValue = next;
-      }
-    } else if (node.nodeValue !== base) {
-      node.nodeValue = base;
+    const next = computeOutput(base);
+    if (node.nodeValue !== next) {
+      node.nodeValue = next;
     }
   }
 
@@ -192,22 +210,18 @@
       }
       if (!(attr in map)) {
         map[attr] = val;
-      } else if (enabled) {
-        const prevTrans = translateString(map[attr]);
-        if (val !== map[attr] && val !== prevTrans) {
+      } else {
+        const prevOrig = map[attr];
+        const prevOut = computeOutput(prevOrig);
+        const prevCnyOnly = USE_CNY ? applyCurrency(prevOrig) : prevOrig;
+        const prevZhOnly = translateString(prevOrig) ?? prevOrig;
+        if (val !== prevOrig && val !== prevOut && val !== prevCnyOnly && val !== prevZhOnly) {
           map[attr] = val;
         }
-      } else {
-        map[attr] = val;
       }
 
-      const base = map[attr];
-      if (enabled) {
-        const next = translateString(base);
-        if (next !== null && val !== next) el.setAttribute(attr, next);
-      } else if (val !== base) {
-        el.setAttribute(attr, base);
-      }
+      const next = computeOutput(map[attr]);
+      if (val !== next) el.setAttribute(attr, next);
     }
   }
 
@@ -302,7 +316,7 @@
     walk(document.body);
 
     const observer = new MutationObserver((mutations) => {
-      if (!enabled) return;
+      if (!enabled && !USE_CNY) return;
       for (const m of mutations) {
         if (m.type === 'characterData') {
           schedule(m.target);

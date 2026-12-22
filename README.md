@@ -32,9 +32,10 @@ LiteLLM 发版频率极高（几乎每周都有更新）。虽然 v1.110+ 已内
 ### 方式二：团队服务端统一部署（Nginx `sub_filter`）
 
 1. 将 `dist/litellm-zh.js` 挂载到 Nginx 容器（如 `/etc/nginx/static/litellm-zh.js`）
-2. 参考 [`nginx/litellm-zh.conf`](nginx/litellm-zh.conf) 配置（推荐开启 `gzip on;` 并带 `?v=1.0.2` 查询参数防缓存）：
+2. 参考 [`nginx/litellm-zh.conf`](nginx/litellm-zh.conf) 配置（推荐开启 `gzip on;` 并带 `?v=1.0.3` 查询参数防缓存）：
    - API / SSE 路由直接透传（`proxy_buffering off`，不做任何内容改写）
-   - 仅对 HTML 页面响应通过 `sub_filter` 在 `</body>` 前注入 `<script src="/_zh/litellm-zh.js?v=1.0.2" defer></script>`
+   - 仅对 HTML 页面响应通过 `sub_filter` 在 `</body>` 前注入 `<script src="/_zh/litellm-zh.js?v=1.0.3" defer></script>`
+   - **可选人民币符号**：若你在 `config.yaml` 中直接按人民币（CNY）配置模型单价，可加上 `data-currency="CNY"`（如 `<script src="/_zh/litellm-zh.js?v=1.0.3" data-currency="CNY" defer></script>`），页面金额会自动将 `$` / `USD` 显示为 `¥` / `CNY`（默认不改写货币符号）
 
 ## 本地开发与构建
 

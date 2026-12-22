@@ -1,6 +1,6 @@
 {
   "name": "litellm-ui-zh",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Non-invasive Chinese (zh-CN) UI localization overlay for LiteLLM Proxy Admin Dashboard",
   "type": "module",
   "scripts": {
